@@ -20,7 +20,7 @@ A* search guided by additive (disjoint) pattern databases:
 
 - The tiles are split into three groups of five:
   `{1,2,5,6,3}`, `{4,7,8,11,12}`, `{9,10,13,14,15}`.
-- `table.txt` (base85 text, LZMA-compressed, 2 bits per entry) holds, for
+- `table.txt` (base64 text, LZMA-compressed, 2 bits per entry) holds, for
   every placement of a group's five tiles together with the blank, how
   far the exact pattern-database value — the fewest moves of that group's
   tiles that bring them home, other tiles don't-care, blank moves free —
@@ -44,5 +44,7 @@ space (5,765,760 states per group) and are unpacked once per run.
 
 On the public practice files (10–13 boards each, optima up to 60) every
 answer matches the reference byte for byte; whole runs, Python start and
-table unpacking included, took about 0.5–1.0 s per file on the build
-machine, inside the 1.92 s cap.
+table unpacking included, took about 0.3–0.6 s per file on the build
+machine, inside the 1.92 s cap. The run is deterministic: no clock, no
+randomness, and no dict/set iteration order is ever used, so repeated
+runs write identical bytes.
